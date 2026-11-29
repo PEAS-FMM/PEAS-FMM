@@ -136,7 +136,7 @@ p{font-size:17px;line-height:1.45}
 <section class="scr on" id="s0">
  <div class="stage" style="cursor:default;height:330px" id="cover"></div>
  <h1 style="margin-top:14px">¿Qué pasa si…?</h1>
- <p class="big" style="margin-top:6px">Ayuda a <b>Ana</b> a decidir qué hacer. Gana estrellas y aprende cómo pedir ayuda.</p>
+ <p class="big" style="margin-top:6px">Acompaña a <b>Ana</b>, participante de un proyecto, en una situación difícil. Juntos vamos a descubrir cómo pedir ayuda. 💛</p>
  <button class="btn b1" data-go="1">▶ ¡Jugar!</button>
  <p class="hint">⏱️ Menos de 3 minutos · Solo tienes que tocar</p>
 </section>
@@ -179,12 +179,13 @@ p{font-size:17px;line-height:1.45}
   <div id="sentMsg"></div>
   <p class="note">Se envía sin tu nombre ni tu número, solo para mejorar el juego.<br/>Si quieres contar algo que te pasó, usa la Línea Ética 👇</p>
  </div>
- <h2 style="margin-top:18px">Si algo así te pasa, cuéntalo</h2>
- <p>No necesitas pruebas, es confidencial y no afecta tu participación.</p>
- <a class="ch" href="https://wa.me/573134749261" target="_blank" rel="noopener"><span class="e">💬</span><div><small>WHATSAPP · LÍNEA ÉTICA</small><b>313 474 9261</b></div></a>
+ <h2 style="margin-top:18px">Si algo así te pasa o lo ves, cuéntalo</h2>
+ <p>No necesitas pruebas y puedes hacerlo sin dar tu nombre. Tu información es confidencial, contarlo no afecta tu participación y la atención no tiene ningún costo.</p>
+ <p class="note" style="text-align:left">Línea Ética de la Fundación Mundo Mujer · disponible siempre:</p>
+ <a class="ch" href="https://wa.me/573134749261" target="_blank" rel="noopener"><span class="e">💬</span><div><small>WHATSAPP</small><b>313 474 9261</b></div></a>
  <a class="ch" href="mailto:lineaetica@fmm.org.co"><span class="e">✉️</span><div><small>CORREO</small><b>lineaetica@fmm.org.co</b></div></a>
  <a class="ch" href="tel:+576028353838"><span class="e">📞</span><div><small>TELÉFONO</small><b>(602) 835 38 38 ext. 408</b></div></a>
- <a class="btn wa" id="share" target="_blank" rel="noopener" style="text-decoration:none">📲 Compartir el juego por WhatsApp</a>
+ <a class="btn wa" id="share" target="_blank" rel="noopener" style="text-decoration:none;text-align:center">📲 Compartir por WhatsApp</a>
  <button class="btn b3" data-go="0">↺ Jugar de nuevo</button>
  <p style="text-align:center;font-size:23px;font-weight:800;color:var(--oroD);margin-top:16px;line-height:1.15">Juntas y juntos promovemos<br/>entornos seguros</p>
 </section>
@@ -201,17 +202,17 @@ const LOOK={
  camila:{skin:'#E0AC69',hair:'#4a2c1a',hs:'bun',shirt:'#009EE2',acc:['glasses']},
  andres:{skin:'#D29A6A',hair:'#3a2a1f',hs:'short',shirt:'#64748b',acc:['beard']},
  rosa:{skin:'#A0662F',hair:'#1d1d1d',hs:'braid',shirt:'#E9B235',acc:['hat']},
- ana:{skin:'#5C3A21',hair:'#111',hs:'afro',shirt:'#F5C518',acc:['backpack'],bag:'#2E8B57'},
+ ana:{skin:'#5C3A21',hair:'#111',hs:'puffs',shirt:'#F5C518',acc:['backpack','school'],bag:'#2E8B57',young:true},
  juan:{skin:'#C68642',hair:'#111',hs:'short',shirt:'#3B6FB6',acc:['plaid','backpack'],bag:'#a08060'},
  camilo:{skin:'#A0663A',hair:'#0d0d0d',hs:'bob',shirt:'#ffffff',acc:['school','mochila']},
  marta:{skin:'#C68642',hair:'#111',hs:'ponytail',shirt:'#D4A017',acc:['bag'],bag:'#8B6B4A'},
  dani:{skin:'#D9A066',hair:'#3b2414',hs:'long',shirt:'#2E9E5B',acc:[]},
- ftorA:{skin:'#4a2c1a',hair:'#111',hs:'short',shirt:'#8a8f98',acc:['beard']},
+ ftorA:{skin:'#4a2c1a',hair:'#2a2a2a',hs:'receding',shirt:'#8a8f98',acc:['beard','tie','adult']},
  ftor:{skin:'#C08A5B',hair:'#1a1a1a',hs:'short',shirt:'#8a8f98',acc:['beard']},
  ftora:{skin:'#E0AC69',hair:'#6b3e1f',hs:'long',shirt:'#C62828',acc:[]},
  prov:{skin:'#D29A6A',hair:'#3a2a1f',hs:'receding',shirt:'#f3f4f6',acc:[]},
  insum:{skin:'#B5835A',hair:'#111',hs:'short',shirt:'#d8c7a5',acc:['vest']},
- prof1:{skin:'#5C3A21',hair:'#1a1a1a',hs:'curly',shirt:'#C0623B',acc:[]},
+ prof1:{skin:'#5C3A21',hair:'#3b3b3b',hs:'bun',shirt:'#C0623B',acc:['glasses','earrings','vest','adult']},
  prof2:{skin:'#E0AC69',hair:'#7b4a2a',hs:'bun',shirt:'#6B8E23',acc:[]},
  prof3:{skin:'#D9A066',hair:'#b0b4bb',hs:'short',shirt:'#9DC3E6',acc:['glasses']},
  coordc:{skin:'#A0662F',hair:'#1a1a1a',hs:'curlyshort',shirt:'#1E5AA8',acc:['glasses']},
@@ -252,6 +253,7 @@ function hairParts(L){const h=L.hair,cap=`<path d="M30 56 Q29 24 60 23 Q91 24 90
   case 'curlyshort':return {b:'',f:curls([[38,36,9],[50,28,10],[62,26,10],[74,29,10],[84,38,9]])};
   case 'curlyup':return {b:'',f:curls([[60,16,12],[50,20,9],[70,20,9]])+cap};
   case 'afro':return {b:`<circle cx="60" cy="48" r="42" fill="${h}"/>`,f:curls([[40,34,10],[52,27,11],[66,27,11],[79,34,10]])};
+  case 'puffs':return {b:`<circle cx="28" cy="30" r="15" fill="${h}"/><circle cx="92" cy="30" r="15" fill="${h}"/><path d="M24 40 Q28 34 34 38 M86 38 Q92 34 96 40" stroke="#E9B235" stroke-width="4" fill="none" stroke-linecap="round"/>`,f:curls([[40,36,9],[50,29,10],[62,27,10],[74,29,10],[82,36,9]])};
   case 'bun':return {b:'',f:`<circle cx="60" cy="20" r="11" fill="${h}"/>`+cap};
   case 'ponytail':return {b:`<ellipse cx="92" cy="60" rx="9" ry="20" fill="${h}" transform="rotate(-15 92 60)"/>`,f:cap};
   case 'ponylow':return {b:`<ellipse cx="60" cy="92" rx="7" ry="14" fill="${h}"/>`,f:cap};
@@ -262,8 +264,8 @@ function hairParts(L){const h=L.hair,cap=`<path d="M30 56 Q29 24 60 23 Q91 24 90
   case 'bob':return {b:`<path d="M27 52 Q26 92 34 96 L86 96 Q94 92 93 52 Z" fill="${h}"/>`,f:`<path d="M29 60 Q27 22 60 22 Q93 22 91 60 L91 50 Q60 44 29 50Z" fill="${h}"/>`};
   default:return {b:'',f:cap};}}
 function avatar(k,mood,size,wave){const L=LOOK[k]||LOOK.luz,s=size||170,A=L.acc||[],id='p'+Math.random().toString(36).slice(2,7),hp=hairParts(L),has=x=>A.includes(x);
- const mouth={happy:`<path class="mouth" d="M49 70 Q60 81 71 70" stroke="#5a2d1a" stroke-width="3" fill="#fff" stroke-linecap="round"/>`,talk:`<ellipse class="mouth" cx="60" cy="73" rx="7" ry="5" fill="#5a2d1a"/>`,wow:`<ellipse class="mouth" cx="60" cy="74" rx="5" ry="6" fill="#5a2d1a"/>`,worried:`<path class="mouth" d="M51 76 Q60 69 69 76" stroke="#5a2d1a" stroke-width="3" fill="none" stroke-linecap="round"/>`,firm:`<path class="mouth" d="M51 74 L69 74" stroke="#5a2d1a" stroke-width="3.2" stroke-linecap="round"/>`,neutral:`<path class="mouth" d="M52 72 Q60 76 68 72" stroke="#5a2d1a" stroke-width="3" fill="none" stroke-linecap="round"/>`}[mood]||'';
- const bc=L.hair,brows=mood==='worried'?`<path d="M42 46 L52 49 M78 46 L68 49" stroke="${bc}" stroke-width="3" stroke-linecap="round"/>`:mood==='wow'?`<path d="M42 44 Q47 40 52 44 M68 44 Q73 40 78 44" stroke="${bc}" stroke-width="3" fill="none" stroke-linecap="round"/>`:mood==='firm'?`<path d="M42 48 L52 47 M68 47 L78 48" stroke="${bc}" stroke-width="3" stroke-linecap="round"/>`:`<path d="M42 47 Q47 44 52 47 M68 47 Q73 44 78 47" stroke="${bc}" stroke-width="2.5" fill="none" stroke-linecap="round"/>`;
+ const mouth={happy:`<path class="mouth" d="M49 70 Q60 81 71 70" stroke="#5a2d1a" stroke-width="3" fill="#fff" stroke-linecap="round"/>`,talk:`<ellipse class="mouth" cx="60" cy="73" rx="7" ry="5" fill="#5a2d1a"/>`,talkw:`<ellipse class="mouth" cx="60" cy="74" rx="5" ry="4" fill="#5a2d1a"/>`,wow:`<ellipse class="mouth" cx="60" cy="74" rx="5" ry="6" fill="#5a2d1a"/>`,worried:`<path class="mouth" d="M51 76 Q60 69 69 76" stroke="#5a2d1a" stroke-width="3" fill="none" stroke-linecap="round"/>`,firm:`<path class="mouth" d="M51 74 L69 74" stroke="#5a2d1a" stroke-width="3.2" stroke-linecap="round"/>`,neutral:`<path class="mouth" d="M52 72 Q60 76 68 72" stroke="#5a2d1a" stroke-width="3" fill="none" stroke-linecap="round"/>`}[mood]||'';
+ const bc=L.hair,brows=(mood==='worried'||mood==='talkw')?`<path d="M41 49 Q46 45 52 44 M79 49 Q74 45 68 44" stroke="${bc}" stroke-width="3" fill="none" stroke-linecap="round"/>`:mood==='wow'?`<path d="M42 44 Q47 40 52 44 M68 44 Q73 40 78 44" stroke="${bc}" stroke-width="3" fill="none" stroke-linecap="round"/>`:mood==='firm'?`<path d="M42 48 L52 47 M68 47 L78 48" stroke="${bc}" stroke-width="3" stroke-linecap="round"/>`:`<path d="M42 47 Q47 44 52 47 M68 47 Q73 44 78 47" stroke="${bc}" stroke-width="2.5" fill="none" stroke-linecap="round"/>`;
  const body=`<path d="M22 160 Q22 104 60 100 Q98 104 98 160Z" fill="${L.shirt}" ${L.shirt==='#ffffff'||L.shirt==='#f3f4f6'?'stroke="#d6dbe6" stroke-width="1.5"':''}/>`;
  const plaid=has('plaid')?`<defs><pattern id="${id}" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="none"/><path d="M0 5H10M5 0V10" stroke="rgba(0,0,0,.22)" stroke-width="2.4"/></pattern></defs><path d="M22 160 Q22 104 60 100 Q98 104 98 160Z" fill="url(#${id})"/>`:'';
  const collar=has('school')?`<path d="M46 102 L60 116 L74 102 L68 100 L60 108 L52 100Z" fill="#fff" stroke="#cbd2e0" stroke-width="1.2"/>`:`<path d="M50 100 Q60 112 70 100" fill="${shade(L.shirt,-25)}"/>`;
@@ -279,7 +281,10 @@ function avatar(k,mood,size,wave){const L=LOOK[k]||LOOK.luz,s=size||170,A=L.acc|
  const cap=has('cap')?`<path d="M29 46 Q30 20 60 19 Q90 20 91 46 Z" fill="${shade(L.shirt,-30)}"/><rect x="58" y="40" width="44" height="7" rx="3.5" fill="${shade(L.shirt,-45)}"/>`:'';
  const hat=has('hat')?`<ellipse cx="60" cy="36" rx="46" ry="9" fill="#d9b26f"/><path d="M38 36 Q40 12 60 12 Q80 12 82 36Z" fill="#e6c27e"/><rect x="38" y="30" width="44" height="5" fill="#8B5A2B"/>`:'';
  const arm=wave?`<g class="wave"><path d="M94 118 Q108 96 104 78" stroke="${L.shirt}" stroke-width="12" fill="none" stroke-linecap="round"/><circle cx="104" cy="74" r="7" fill="${L.skin}"/></g>`:'';
- return `<svg class="av ${mood==='talk'?'talk':''}" width="${s}" height="${Math.round(s*1.33)}" viewBox="0 0 120 160" aria-label="${esc(CH[k].n)}"><ellipse cx="60" cy="156" rx="34" ry="4" fill="rgba(30,61,142,.12)"/>${hp.b}${body}${plaid}${vest}${collar}${bp}${bag}${moch}${arm}${lany}<rect x="52" y="84" width="16" height="18" rx="6" fill="${shade(L.skin,-12)}"/><circle cx="60" cy="58" r="30" fill="${L.skin}"/><circle cx="31" cy="60" r="5" fill="${shade(L.skin,-10)}"/><circle cx="89" cy="60" r="5" fill="${shade(L.skin,-10)}"/>${ear}${hp.f}${brows}<ellipse class="eye" cx="47" cy="57" rx="3.6" ry="4.4" fill="#2a1a12"/><ellipse class="eye" cx="73" cy="57" rx="3.6" ry="4.4" fill="#2a1a12"/><circle cx="43" cy="68" r="4" fill="#f28b82" opacity=".35"/><circle cx="77" cy="68" r="4" fill="#f28b82" opacity=".35"/>${beard}${must}${glasses}${mouth}${cap}${hat}</svg>`;}
+ const eyes=L.young?`<g class="eye"><ellipse cx="47" cy="57" rx="4.6" ry="5.6" fill="#2a1a12"/><circle cx="48.6" cy="55" r="1.6" fill="#fff"/></g><g class="eye"><ellipse cx="73" cy="57" rx="4.6" ry="5.6" fill="#2a1a12"/><circle cx="74.6" cy="55" r="1.6" fill="#fff"/></g>`:`<ellipse class="eye" cx="47" cy="57" rx="3.6" ry="4.4" fill="#2a1a12"/><ellipse class="eye" cx="73" cy="57" rx="3.6" ry="4.4" fill="#2a1a12"/>`;
+ const tie=has('tie')?`<path d="M56 102 L64 102 L62 108 L66 132 L60 140 L54 132 L58 108Z" fill="#1E3D8E"/>`:'';
+ const adult=has('adult')?`<path d="M36 52 Q34 56 36 60 M84 52 Q86 56 84 60" stroke="${shade(L.skin,-28)}" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M47 75 Q45 79 48 82 M73 75 Q75 79 72 82" stroke="${shade(L.skin,-22)}" stroke-width="1.5" fill="none" stroke-linecap="round" opacity=".7"/>`:'';
+ return `<svg class="av ${mood==='talk'||mood==='talkw'?'talk':''}" width="${s}" height="${Math.round(s*1.33)}" viewBox="0 0 120 160" aria-label="${esc(CH[k].n)}"><ellipse cx="60" cy="156" rx="34" ry="4" fill="rgba(30,61,142,.12)"/>${hp.b}${body}${plaid}${vest}${collar}${tie}${bp}${bag}${moch}${arm}${lany}<rect x="52" y="84" width="16" height="18" rx="6" fill="${shade(L.skin,-12)}"/><circle cx="60" cy="58" r="30" fill="${L.skin}"/><circle cx="31" cy="60" r="5" fill="${shade(L.skin,-10)}"/><circle cx="89" cy="60" r="5" fill="${shade(L.skin,-10)}"/>${ear}${hp.f}${adult}${brows}${eyes}<circle cx="43" cy="68" r="4" fill="#f28b82" opacity=".35"/><circle cx="77" cy="68" r="4" fill="#f28b82" opacity=".35"/>${beard}${must}${glasses}${mouth}${cap}${hat}</svg>`;}
 
 {
 /* ══════════ CONFIGURACIÓN ══════════
@@ -297,7 +302,7 @@ const CONFIG={
  FLOW_URL:'https://default27c909c63f8d4d5ab07bfb6d611eae.5f.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/19/workflows/ad91d316c8834c0f9bc05b4796d79f53/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=cYtHb6TEGDMmGfdgqrkeDpX2YNZEo32jfM_AdB-ndlY',
  FORMS_LINK:'https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=xgnJJ40_Wk2we_ttYR6uXw0i7T3JnvBMjupUYcjgGydUQUNRTjBMRVZHMFNTU1VaTEVCMEVFTzlWWi4u&rc12714da0ada4223a8330f75d6afd321=1&rdf9b030748904314bb9474ef773e19c3=%22%5B%5C%228%20-%2012%20a%C3%B1os%5C%22%2C%5C%2213%20-%2018%20a%C3%B1os%5C%22%2C%5C%2219%20-%2028%20a%C3%B1os%5C%22%2C%5C%2229%20-%2040%20a%C3%B1os%5C%22%2C%5C%2241%20-%2060%20a%C3%B1os%5C%22%2C%5C%22%2B%2061%20a%C3%B1os%5C%22%5D%22&r3f0a8f28c9ab44e3bbb14fa5d6216fa2=%22%5B%5C%22Hombre%5C%22%2C%5C%22Mujer%5C%22%2C%5C%22Prefiero%20no%20decir%5C%22%5D%22&rd80aac06dcd34335ae8dd8d7d2ae30b7=%22%5B%5C%22Acert%C3%B3%20a%20la%20primera%5C%22%2C%5C%22No%20Acert%C3%B3%20a%20la%20primera%5C%22%5D%22&r19ff88e4dcf84ede95c41fac8e2cbe2b=%22%5B%5C%22Acert%C3%B3%5C%22%2C%5C%22No%20acert%C3%B3%5C%22%5D%22&r5d547ef7eb504f03bdf0dd9868dffa09=%22%5B%5C%22Acert%C3%B3%5C%22%2C%5C%22No%20acert%C3%B3%5C%22%5D%22&rf08759af8f90435e868a6c47023e391c=%22%5B%5C%22Acert%C3%B3%5C%22%2C%5C%22No%20acert%C3%B3%5C%22%5D%22&ra797a06a8fc843049e053d9bf8ec8626=%22%5B%5C%22Acert%C3%B3%5C%22%2C%5C%22No%20acert%C3%B3%5C%22%5D%22&rca0b803b7e9049ba994c33f3f675ebfc=%22%5B%5C%220%5C%22%2C%5C%221%5C%22%2C%5C%222%5C%22%2C%5C%223%5C%22%2C%5C%224%5C%22%5D%22&rf9da5b464f3a4f4784812c2749ed2876=%22%5B%5C%22No%20me%20gusto%5C%22%2C%5C%22Me%20gusto%5C%22%5D%22&ra36e7fe8a1d44b6f883daf8235e77aff=%222026-11-29%22',
  CAMPOS:[],
- LINK_JUEGO:''
+ LINK_JUEGO:'https://peas-fmm.github.io/PEAS-FMM/ID1_ANA.html'
 };
 /* Textos que se envían: deben ser idénticos a las opciones del Forms */
 const OPC={
@@ -333,38 +338,41 @@ function drawTail(el,who,col,loud){const b=el.querySelector('.bub'),w=el.querySe
  const hx=w.offsetLeft+w.offsetWidth*.5,hy=w.offsetTop+w.offsetHeight*.1-12;
  const ax=Math.max(bx0+30,Math.min(bx0+bw-30,hx+(hx<W/2?18:-18)));const fill=loud?'#FFF0F0':'#fff';
  el.insertAdjacentHTML('beforeend',`<svg class="tail" viewBox="0 0 ${W} ${H}"><polygon points="${ax-15},${by-5} ${ax+15},${by-5} ${hx},${hy}" fill="${fill}"/><polyline points="${ax-15},${by-1.5} ${hx},${hy} ${ax+15},${by-1.5}" fill="none" stroke="${col}" stroke-width="3" stroke-linejoin="round"/></svg>`);}
-function stageHTML(bg,cast){return BG[bg]+cast.map((c,i)=>`<div class="who ${i?'r':'l'}" id="w_${c}">${avatar(c,'neutral',132)}</div>`).join('')+'<div class="desk"></div>';}
+const sz=(c,b)=>c==='ana'?Math.round(b*.8):Math.round(b*1.06);
+function stageHTML(bg,cast){return BG[bg]+cast.map((c,i)=>`<div class="who ${i?'r':'l'}" id="w_${c}">${avatar(c,'neutral',sz(c,132))}</div>`).join('')+'<div class="desk"></div>';}
 function runScene(el,bg,cast,lines,base,end){let i=0;el.innerHTML=stageHTML(bg,cast);
- const setW=(act,moods)=>cast.forEach(c=>{const w=el.querySelector('#w_'+c);w.classList.toggle('act',act===c);w.classList.toggle('dim',!!act&&act!==c);w.innerHTML=avatar(c,act===c?'talk':(moods[c]||base[c]||'neutral'),132,moods['wave_'+c]);});
+ const setW=(act,moods)=>cast.forEach(c=>{const w=el.querySelector('#w_'+c);w.classList.toggle('act',act===c);w.classList.toggle('dim',!!act&&act!==c);w.innerHTML=avatar(c,act===c?(moods.tm||'talk'):(moods[c]||base[c]||'neutral'),sz(c,132),moods['wave_'+c]);});
  const clear=()=>el.querySelectorAll('.cap,.bub,.tail').forEach(x=>x.remove());
  const step=()=>{if(i>=lines.length){el.onclick=null;end();return;}const L=lines[i++];clear();
   if(L.w==='narr'){el.insertAdjacentHTML('beforeend',`<div class="cap">🎬 ${esc(L.t)}</div>`);setW('',L.m||{});sfx.pop();}
-  else{const side=cast.indexOf(L.w)?'tr':'tl',col=SC[L.w]||'#1a2340';el.insertAdjacentHTML('beforeend',`<div class="bub ${side} ${L.loud?'loud':''}" style="--sc:${col}"><b>🗣️ ${esc(CH[L.w].n)}</b><br/>${esc(L.t)}</div>`);setW(L.w,L.m||{});sfx.pop();drawTail(el,L.w,col,!!L.loud);
+  else{const side=cast.indexOf(L.w)?'tr':'tl',col=SC[L.w]||'#1a2340';el.insertAdjacentHTML('beforeend',`<div class="bub ${side} ${L.loud?'loud':''}" style="--sc:${col}"><b>🗣️ ${esc(CH[L.w].n)}</b><br/>${esc(L.t)}</div>`);setW(L.w,Object.assign({},L.m||{},L.tm?{tm:L.tm}:{}));sfx.pop();drawTail(el,L.w,col,!!L.loud);
    if(L.loud){el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake');sfx.boom();}}
   if(L.emo)setTimeout(()=>{const w=el.querySelector('#w_'+L.emo[0]);if(!w)return;const r=w.getBoundingClientRect(),s=el.getBoundingClientRect();el.insertAdjacentHTML('beforeend',`<span class="emo" style="left:${r.left-s.left+r.width/2-18}px;top:${r.top-s.top-10}px">${L.emo[1]}</span>`);},250);};
  el.onclick=step;step();}
-const S1=[{w:'narr',t:'Termina la clase. El facilitador del proyecto se acerca a Ana.'},
- {w:'ftorA',t:'Te puedo dar más beneficios en el proyecto si me acompañas a un lugar, a solas.',m:{ana:'worried'},emo:['ana','😟']},
- {w:'ana',t:'No, no quiero.'},
- {w:'ftorA',t:'Si no haces lo que te digo, te quito los beneficios.',loud:1,m:{ana:'worried'},emo:['ana','😰']},
- {w:'ana',t:'¡Dije que no!',emo:['ana','💪']}];
-const S2=[{w:'narr',t:'Ana le cuenta a su profesora lo que pasó.',m:{ana:'firm'}},
- {w:'prof1',t:'Gracias por confiar en mí. No es tu culpa. Voy a pedir ayuda por los canales de reporte.',m:{ana:'happy'},emo:['prof1','💛']},
+const S1=[{w:'narr',t:'Termina el taller. El facilitador del proyecto se acerca a Ana.'},
+ {w:'ftorA',t:'Ana, te puedo ayudar a tener más beneficios en el proyecto. Solo tienes que acompañarme a un lugar, a solas.',m:{ana:'worried'},emo:['ana','😟']},
+ {w:'ana',t:'Eh… no, gracias. No me siento cómoda.',tm:'talkw',emo:['ana','😟']},
+ {w:'ftorA',t:'Piénsalo bien… si no vienes, tal vez ya no pueda ayudarte con los beneficios del proyecto.',m:{ana:'worried'},emo:['ana','😰']},
+ {w:'ana',t:'No… de verdad no quiero. Me tengo que ir.',tm:'talkw',emo:['ana','😥']},
+ {w:'narr',t:'Ana sale del salón confundida y con un poco de miedo. No sabe qué hacer.',m:{ana:'worried'}}];
+const S2=[{w:'narr',t:'Al otro día, Ana le cuenta a su profesora lo que pasó.',m:{ana:'worried'}},
+ {w:'prof1',t:'Gracias por confiar en mí, Ana. Hiciste muy bien en contármelo. Lo que pasó no es tu culpa.',m:{ana:'neutral'},emo:['prof1','💛']},
+ {w:'prof1',t:'Vamos a contarlo juntas a la Línea Ética de la Fundación. Allí te van a escuchar y acompañar.',m:{ana:'happy'}},
  {w:'narr',t:'Ana se siente más tranquila. Ya no está sola.',m:{ana:'happy',prof1:'happy',wave_ana:1}}];
 /* decisión */
-const OP=[{k:'A',ic:'🤐',bg:'#E6ECF7',t:'Quedarse callada para no perder los beneficios',h:'Si se queda callada…',d:'Ana se queda sola con el miedo y puede volver a pasar. Ella no tiene la culpa.'},
+const OP=[{k:'A',ic:'🤐',bg:'#E6ECF7',t:'Quedarse callada para no perder los beneficios',h:'Si se queda callada…',d:'Ana cargaría sola con esa preocupación y la situación podría repetirse. Lo que pasó no es su culpa.'},
  {k:'B',ic:'🗣️',bg:'#FFE680',t:'Contarle a una persona adulta de confianza',h:'',d:''},
- {k:'C',ic:'🚶',bg:'#FFE1E1',t:'Buscar al facilitador a solas para arreglarlo',h:'Si lo busca a solas…',d:'Quedarse a solas con quien la presionó no es seguro. Ella no tiene que arreglar nada.'}];
+ {k:'C',ic:'🚶',bg:'#FFE1E1',t:'Buscar al facilitador a solas para arreglarlo',h:'Si lo busca a solas…',d:'Estar a solas con quien la presionó no es seguro. Ana no tiene que resolverlo sola.'}];
 let tries=0;
 function initDecision(){tries=0;DEC='';$('out').innerHTML='';$('cards').innerHTML=OP.map(o=>`<button class="card" data-op="${o.k}"><span class="ic" style="background:${o.bg}">${o.ic}</span>${esc(o.t)}</button>`).join('');}
 function choose(k){const o=OP.find(x=>x.k===k),b=document.querySelector(`[data-op="${k}"]`);tries++;if(!DEC)DEC=k==='B'?OPC.dec[0]:OPC.dec[1];
  if(k==='B'){b.classList.add('g');document.querySelectorAll('.card').forEach(x=>{if(x!==b)x.classList.add('x');});sfx.ok();confetti();const p=tries===1?100:50;addPts(p);
-  $('out').innerHTML=`<div class="badge"><span class="m">🏅</span><div><b>¡Muy bien! +${p} ⭐</b><small>Nadie puede quitarle los apoyos ni amenazarla. Contarlo es el primer paso.</small></div></div><button class="btn b2" data-go="4">Ver qué pasa ▶</button>`;}
- else{sfx.no();b.classList.add('x');$('out').innerHTML=`<div class="cons"><h3>${esc(o.h)}</h3><p>${esc(o.d)}</p><p style="margin-top:8px;color:#FFE680;font-weight:800">Intenta otra opción 👆</p></div>`;}}
+  $('out').innerHTML=`<div class="badge"><span class="m">🏅</span><div><b>¡Muy bien! +${p} ⭐</b><small>Los beneficios del proyecto nunca dependen de aceptar algo a cambio. Contarle a alguien de confianza es el primer paso para recibir ayuda.</small></div></div><button class="btn b2" data-go="4">Ver qué pasa ▶</button>`;}
+ else{sfx.no();b.classList.add('x');$('out').innerHTML=`<div class="cons"><h3>${esc(o.h)}</h3><p>${esc(o.d)}</p><p style="margin-top:8px;color:#FFE680;font-weight:800">Prueba con otra opción 💛</p></div>`;}}
 /* camino */
-const ST=[['📣','Lo cuentas','A una persona de confianza o a la Línea Ética. No necesitas pruebas y puede ser sin dar tu nombre.','#EF4444'],
- ['🔐','Se guarda con cuidado','Tu información se maneja con estricta confidencialidad.','#1E3D8E'],
- ['💛','Te acompañan','Te escuchan, te orientan a la ayuda que necesites y no afecta tu participación.','#8B5CF6']];
+const ST=[['📣','Lo cuentas','A una persona de confianza o a la Línea Ética: WhatsApp 313 474 9261, teléfono (602) 835 38 38 ext. 408 o lineaetica@fmm.org.co. No necesitas pruebas y puedes hacerlo sin dar tu nombre.','#EF4444'],
+ ['🔐','Se guarda con cuidado','Lo que cuentes se maneja con estricta confidencialidad.','#1E3D8E'],
+ ['💛','Te acompañan','Te escuchan y te orientan para recibir la ayuda que necesites. La atención no tiene ningún costo y contarlo no afecta tu participación en el proyecto.','#8B5CF6']];
 const RP=[[16,72],[50,48],[84,24]];let pos=-1;
 function initRoad(){pos=-1;$('stc').innerHTML='';$('adv').innerHTML='👣 Avanzar';
  const P=RP.map(p=>[p[0]*4,p[1]*3]);
@@ -373,14 +381,14 @@ function advance(){if(pos>=ST.length-1){go(6);return;}pos++;const t=$('tok');sfx
  setTimeout(()=>{$('rs'+pos).setAttribute('opacity','1');addPts(10);sfx.ok();const s=ST[pos];$('stc').innerHTML=`<div class="stc"><span class="e">${s[0]}</span><div><b>${pos+1}. ${s[1]} · +10 ⭐</b><p>${s[2]}</p></div></div>`;
   if(pos===ST.length-1){$('adv').innerHTML='⚡ ¡Al reto final!';confetti();}},700);}
 /* verdadero o falso */
-const VF=[['Para contarlo necesito tener pruebas.',false,'¡Falso! No necesitas pruebas. Basta con lo que viste, escuchaste o sospechas.'],
- ['Puedo contarlo sin dar mi nombre.',true,'¡Verdadero! Puedes hacerlo de forma anónima.'],
- ['Si lo cuento, puedo perder mi cupo en el proyecto.',false,'¡Falso! Contarlo nunca afecta tu participación.'],
- ['Lo que cuente se maneja con confidencialidad.',true,'¡Verdadero! Solo lo conocen las personas que deben ayudarte.']];
+const VF=[['Para contarlo necesito tener pruebas.',false,'Es falso: no necesitas pruebas. Basta con lo que viste, escuchaste o sospechas.'],
+ ['Puedo contarlo sin dar mi nombre.',true,'Es verdadero: puedes contarlo de forma anónima por la Línea Ética.'],
+ ['Si lo cuento, puedo perder mi cupo en el proyecto.',false,'Es falso: contarlo no afecta tu participación, y la atención no tiene ningún costo.'],
+ ['Lo que cuente se maneja con confidencialidad.',true,'Es verdadero: tu información se maneja con estricta confidencialidad.']];
 let vi=0;
 function showVF(){if(vi>=VF.length){go(7);return;}const q=VF[vi];$('vf').innerHTML=`<div class="vf"><div class="n">Pregunta ${vi+1} de ${VF.length}</div><div class="q">${esc(q[0])}</div></div><div class="vfb"><button class="v" data-vf="1">✔ Verdadero</button><button class="f" data-vf="0">✘ Falso</button></div><div id="vfr"></div>`;}
 function ansVF(v){const q=VF[vi],ok=(v==='1')===q[1];VFR[vi]=ok?OPC.vf[0]:OPC.vf[1];document.querySelectorAll('[data-vf]').forEach(b=>b.disabled=true);if(ok){vok++;addPts(25);sfx.ok();}else sfx.no();
- $('vfr').innerHTML=`<div class="res ${ok?'ok':'no'}">${ok?'🎉 ':'💡 '}${esc(q[2])}</div><button class="btn b2" id="vfn">${vi<VF.length-1?'Siguiente ▶':'Ver mi resultado 🏆'}</button>`;$('vfn').onclick=()=>{vi++;showVF();};}
+ $('vfr').innerHTML=`<div class="res ${ok?'ok':'no'}">${ok?'🎉 ¡Bien! ':'💡 Casi. '}${esc(q[2])}</div><button class="btn b2" id="vfn">${vi<VF.length-1?'Siguiente ▶':'Ver mi resultado 🏆'}</button>`;$('vfn').onclick=()=>{vi++;showVF();};}
 /* envío al Forms */
 function formsURL(reac){if(!CONFIG.FORMS_LINK)return '';const parts=CONFIG.FORMS_LINK.trim().split('?');const base=parts[0];const qs=(parts[1]||'').split('&').filter(Boolean).map(x=>{const i=x.indexOf('=');return [x.slice(0,i),x.slice(i+1)];});
  const idp=qs.find(x=>x[0]==='id');const rq=qs.filter(x=>x[0]!=='id'&&/^r/.test(x[0]));
@@ -404,10 +412,10 @@ function send(reac){if(CONFIG.FLOW_URL){flowSend(reac);document.querySelectorAll
 /* final */
 function initFin(){const s=pts>=200?3:pts>=130?2:1;$('stars').innerHTML=[0,1,2].map(i=>`<span style="animation-delay:${i*.25}s">${i<s?'⭐':'☆'}</span>`).join('');
  $('sum').innerHTML=`Sumaste <b>${pts} estrellas</b> y acertaste <b>${vok} de ${VF.length}</b>.`;
- $('fin').innerHTML=BG.aulaM+`<div class="who l" style="bottom:40px">${avatar('ana','happy',116,true)}</div><div class="who r" style="bottom:40px">${avatar('prof1','happy',116)}</div><div class="desk" style="height:52px"></div>`;
+ $('fin').innerHTML=BG.aulaM+`<div class="who l" style="bottom:40px">${avatar('ana','happy',sz('ana',116),true)}</div><div class="who r" style="bottom:40px">${avatar('prof1','happy',sz('prof1',116))}</div><div class="desk" style="height:52px"></div>`;
  $('sentMsg').innerHTML='';SENT=false;if(CONFIG.FLOW_URL){const pp=document.querySelector('#regBox > p');if(pp)pp.textContent='Toca una opción para contarnos.';}document.querySelectorAll('[data-re]').forEach(b=>b.disabled=false);
  let link=CONFIG.LINK_JUEGO;if(!link&&/^https?:/.test(location.href)&&!/claude\.ai/.test(location.href))link=location.href.split('#')[0];
- const sh=$('share');if(link){sh.style.display='flex';sh.href='https://wa.me/?text='+encodeURIComponent('🎮 Juega «¿Qué pasa si…?» de la Fundación Mundo Mujer. Dura menos de 3 minutos: '+link);}else sh.style.display='none';
+ const sh=$('share');if(link){sh.style.display='flex';sh.href='https://wa.me/?text='+encodeURIComponent('🎮 Te invito a jugar «¿Qué pasa si…?» de la Fundación Mundo Mujer. Acompaña a Ana y descubre cómo pedir ayuda. Dura menos de 3 minutos: '+link);}else sh.style.display='none';
  sfx.win();confetti();}
 /* opciones de edad y sexo */
 function chips(el,list,set){el.innerHTML=list.map((t,i)=>`<button class="${i===list.length-1&&list.length%2?'w':''}" data-v="${esc(t)}">${esc(t)}</button>`).join('');
@@ -417,7 +425,7 @@ function go(n){document.querySelectorAll('.scr').forEach((s,i)=>s.classList.togg
  if(n===0){onLeave();FLOWSENT=false;pts=0;vok=0;VFR=[];DEC='';$('pts').textContent='⭐ 0';$('cover').innerHTML=BG.portada+`<div class="who l" style="bottom:14px;left:28%">${avatar('ana','happy',150,true)}</div>`;}
  if(n===2)runScene($('st1'),'aula',['ftorA','ana'],S1,{},()=>go(3));
  if(n===3)initDecision();
- if(n===4)runScene($('st2'),'aulaM',['ana','prof1'],S2,{ana:'firm'},()=>go(5));
+ if(n===4)runScene($('st2'),'aulaM',['ana','prof1'],S2,{ana:'worried'},()=>go(5));
  if(n===5)initRoad();
  if(n===6){vi=0;vok=0;VFR=[];showVF();}
  if(n===7)initFin();}
