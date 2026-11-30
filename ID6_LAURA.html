@@ -192,7 +192,7 @@ p{font-size:17px;line-height:1.45}
  <button class="btn b3" data-go="0">↺ Jugar de nuevo</button>
  <p style="text-align:center;font-size:23px;font-weight:800;color:var(--oroD);margin-top:16px;line-height:1.15">En comunidad promovemos<br/>entornos seguros</p>
 </section>
-<p class="foot">Fundación Mundo Mujer · www.fmm.org.co · Personajes ilustrativos · Juego 6 · v1.0</p>
+<p class="foot">Fundación Mundo Mujer · www.fmm.org.co · Personajes ilustrativos · Juego 6 · v1.2</p>
 </div>
 <canvas id="cf"></canvas>
 <script>
@@ -359,7 +359,10 @@ try{pickVoice();speechSynthesis.onvoiceschanged=pickVoice;}catch(e){}
 const GEN={narr:'f',lau:'f',rosa6:'f',yes:'f'};
 const PITCH={narr:1,lau:1.04,rosa6:.95,yes:1.12};
 function clean(s){return String(s).replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}]/gu,'').replace(/lineaetica@fmm\.org\.co/g,'línea ética arroba efe eme eme punto org punto co').replace(/ext\. ?/g,'extensión ').replace(/\bFMM\b/g,'efe eme eme').replace(/…/g,', ');}
-function say(txt,who){LAST=[txt,who];if(!sound||!window.speechSynthesis)return;try{speechSynthesis.cancel();const m=GEN[who]==='m',vo=m?VM_:VF_;const u=new SpeechSynthesisUtterance(clean(txt));u.lang=vo?vo.lang:'es-CO';if(vo)u.voice=vo;u.rate=.95;let p=PITCH[who]||1;if(m&&VM_&&VF_&&VM_===VF_)p=.78;u.pitch=p;speechSynthesis.speak(u);}catch(e){}}
+function say(txt,who){LAST=[txt,who];if(!sound||!window.speechSynthesis)return;try{if(!VF_)pickVoice();if(speechSynthesis.speaking||speechSynthesis.pending)speechSynthesis.cancel();const m=GEN[who]==='m',vo=m?VM_:VF_;const u=new SpeechSynthesisUtterance(clean(txt));u.lang=vo?vo.lang:'es-MX';if(vo)u.voice=vo;u.rate=.95;let p=PITCH[who]||1;if(m&&VM_&&VF_&&VM_===VF_)p=.78;u.pitch=p;speechSynthesis.speak(u);try{speechSynthesis.resume();}catch(e){}}catch(e){}}
+/* desbloqueo de la voz en celulares: el primer toque prepara el lector */
+let UNLOCK=false;document.addEventListener('click',()=>{if(UNLOCK||!window.speechSynthesis)return;UNLOCK=true;try{const u=new SpeechSynthesisUtterance('hola');u.volume=0.01;u.lang='es-MX';speechSynthesis.speak(u);}catch(e){}},true);
+if(!('speechSynthesis' in window)){document.addEventListener('DOMContentLoaded',()=>{});setTimeout(()=>{const n=document.querySelector('#s0 .note');if(n)n.innerHTML='🔇 Este navegador no permite la voz. Para escuchar el juego, ábrelo en Chrome o Safari.';},300);}
 $('rep').onclick=()=>{if(LAST)say(LAST[0],LAST[1]);};
 /* confeti */
 const cv=$('cf'),cx=cv.getContext('2d');let parts=[];
