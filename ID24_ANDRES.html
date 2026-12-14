@@ -149,10 +149,11 @@ p{font-size:17px;line-height:1.45}
 <!-- 1 · Quién juega (opcional) -->
 <section class="scr" id="s1">
  <h2>Antes de empezar 👋</h2>
+ <div class="qbox" id="qNom" style="display:none"><b class="t">¿Cuál es tu nombre?</b><select id="sNom" aria-label="Elige tu nombre" style="width:100%;min-height:50px;font:700 17px Arial;border:2px solid #C9D6EE;border-radius:14px;padding:8px 10px;background:#fff;color:#1a2340"></select><p class="note" style="margin:8px 0 0">Tu nombre se usa solo para registrar tu participación en esta capacitación.</p></div>
  <div class="qbox"><b class="t">¿Cuántos años tienes?</b><div class="chips" id="cEdad"></div></div>
  <div class="qbox"><b class="t">Eres…</b><div class="chips" id="cSexo"></div></div>
  <button class="btn b1" id="cont">Continuar ▶</button><div id="ageMsg"></div>
- <p class="note">🔒 Es anónimo: no te pedimos nombre ni número.</p>
+ <p class="note" id="anonNote">🔒 Es anónimo: no te pedimos nombre ni número.</p>
 </section>
 
 <!-- 2 · Escena 1 -->
@@ -194,7 +195,7 @@ p{font-size:17px;line-height:1.45}
  <button class="btn b3" data-go="0">↺ Jugar de nuevo</button>
  <p style="text-align:center;font-size:23px;font-weight:800;color:var(--oroD);margin-top:16px;line-height:1.15">En comunidad promovemos<br/>entornos seguros</p>
 </section>
-<p class="foot">Fundación Mundo Mujer · www.fmm.org.co · Personajes ilustrativos · Juego 24 · v2.2</p>
+<p class="foot">Fundación Mundo Mujer · www.fmm.org.co · Personajes ilustrativos · Juego 24 · v2.3</p>
 </div>
 <canvas id="cf"></canvas>
 <script>
@@ -451,7 +452,7 @@ const QK='peas_cola_v1';const qGet=()=>{try{return JSON.parse(localStorage.getIt
 /* v2.2: guardar primero y borrar solo cuando el envío llega; reintento automático */
 let QBUSY=false;const qid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 function qFlush(){if(!CONFIG.FLOW_URL||QBUSY)return;let a=qGet();if(!a.length){netBar();return;}if(a.some(x=>!x._q)){a=a.map(x=>x._q?x:Object.assign({_q:qid()},x));qSet(a);}QBUSY=true;
- const one=x=>{const y=Object.assign({},x);delete y._q;return fetch(CONFIG.FLOW_URL,{method:'POST',mode:'no-cors',body:new URLSearchParams(y),keepalive:true}).then(()=>qSet(qGet().filter(z=>z._q!==x._q)));};
+ const one=x=>{const y=Object.assign({tema:'',nombre:''},x);delete y._q;return fetch(CONFIG.FLOW_URL,{method:'POST',mode:'no-cors',body:new URLSearchParams(y),keepalive:true}).then(()=>qSet(qGet().filter(z=>z._q!==x._q)));};
  (async()=>{for(const x of a){try{await one(x);}catch(e){break;}}QBUSY=false;netBar();})();}
 setInterval(qFlush,45000);
 addEventListener('online',()=>{qFlush();netBar();});addEventListener('offline',netBar);setInterval(netBar,15000);addEventListener('load',()=>{setTimeout(qFlush,1500);netBar();});
@@ -468,7 +469,7 @@ function netBar(){let b=document.getElementById('netbar');if(!b){b=document.crea
  if(NETW!==null&&NETW!==off&&off)netToast();NETW=off;}
 function flowSend(reac){if(!CONFIG.FLOW_URL||FLOWSENT||!DEC)return;FLOWSENT=true;
  const d=new Date(),p2=n=>String(n).padStart(2,'0');
- const data=new URLSearchParams({juego:CONFIG.JUEGO,edad:EDAD||'',sexo:SEXO||'Prefiero no decir',decision:DEC,p1:VFR[0]||'',p2:VFR[1]||'',p3:VFR[2]||'',p4:VFR[3]||'',total:String(vok),reaccion:reac||'',tema:window.TEMA_SEL||'',fecha:d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate())});
+ const data=new URLSearchParams({juego:CONFIG.JUEGO,edad:EDAD||'',sexo:SEXO||'Prefiero no decir',decision:DEC,p1:VFR[0]||'',p2:VFR[1]||'',p3:VFR[2]||'',p4:VFR[3]||'',total:String(vok),reaccion:reac||'',tema:window.TEMA_SEL||'',nombre:NOMBRE||'',fecha:d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate())});
  const rec=Object.assign({_q:qid()},Object.fromEntries(data));const b=qGet();b.push(rec);qSet(b);netBar();qFlush();}
 function onLeave(){if(document.getElementById('s7').classList.contains('on'))flowSend('');}
 addEventListener('pagehide',onLeave);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')onLeave();});
@@ -492,9 +493,14 @@ function initFin(){const s7=document.getElementById('s7');{s7.classList.add('gat
 function chips(el,list,set){el.innerHTML=list.map((t,i)=>`<button class="${i===list.length-1&&list.length%2?'w':''}" data-v="${esc(t)}">${esc(t)}</button>`).join('');
  el.onclick=e=>{const b=e.target.closest('button');if(!b)return;el.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));set(b.dataset.v);sfx.pop();say(b.dataset.v,'narr');};}
 chips($('cEdad'),OPC.edad,v=>{EDAD=v;$('ageMsg').innerHTML='';});chips($('cSexo'),OPC.sexo,v=>SEXO=v);
+/* v2.3: nombre de quien responde (solo si el juego trae lista de nombres; si no, es anónimo) */
+const NOMS=["1. Diego Alexander Araujo Meneses (Nodo 1. Cauca - Sur Occidente)","2. Santiago Ruiz García (Nodo 2. Valle del Cauca y Pacífico)","3. Oscar Sebastián Unigarro Mera (Nodo 3. Nariño - Putumayo)","4. Diego Fernando López García (Nodo 4. Antioquia - Eje Cafetero)","5. Harold Eduardo Gallego Ardila (Nodo 5. Santanderes)","6. Jorge Augusto Bobadilla Matías (Nodo 6. Centro)","7. Mercedes Elena Alvarez Anillo (Nodo 7. Caribe).","8. Carlos Julián Gonzalez Reyes (Líder de Mentores)","9. Carlos Julian Gonzalez Reyes","10. Liliana Puyo Pechene"];let NOMBRE='';
+if(NOMS.length){$('qNom').style.display='block';$('anonNote').style.display='none';
+ $('sNom').innerHTML='<option value="">Elige tu nombre…</option>'+NOMS.slice().sort((a,b)=>a.localeCompare(b,'es')).map(n=>`<option>${esc(n)}</option>`).join('')+'<option value="No está en la lista">Mi nombre no está en la lista</option>';
+ $('sNom').onchange=()=>{NOMBRE=$('sNom').value;$('ageMsg').innerHTML='';};}
 function go(n){document.querySelectorAll('.scr').forEach((s,i)=>s.classList.toggle('on',i===n));window.scrollTo({top:0,behavior:'smooth'});setProg(n);
- if(n===0){try{speechSynthesis.cancel();}catch(e){}onLeave();FLOWSENT=false;pts=0;vok=0;VFR=[];DEC='';EDAD='';SEXO='';document.querySelectorAll('#cEdad button,#cSexo button').forEach(x=>x.classList.remove('on'));$('pts').textContent='⭐ 0';$('cover').innerHTML=BG.portada+`<div class="who l" style="bottom:14px;left:28%">${avatar('andres','happy',150,true)}</div>`;}
- if(n===1)say('Antes de empezar. ¿Cuántos años tienes? Toca tu edad. Luego cuéntanos si eres mujer, hombre o prefieres no decir, y toca Continuar. Es anónimo.','narr');
+ if(n===0){try{speechSynthesis.cancel();}catch(e){}onLeave();FLOWSENT=false;pts=0;vok=0;VFR=[];DEC='';EDAD='';SEXO='';NOMBRE='';if($('sNom'))$('sNom').value='';document.querySelectorAll('#cEdad button,#cSexo button').forEach(x=>x.classList.remove('on'));$('pts').textContent='⭐ 0';$('cover').innerHTML=BG.portada+`<div class="who l" style="bottom:14px;left:28%">${avatar('andres','happy',150,true)}</div>`;}
+ if(n===1)say((NOMS.length?'Antes de empezar, elige tu nombre en la lista. Luego, ':'Antes de empezar. ')+'¿Cuántos años tienes? Toca tu edad. Luego cuéntanos si eres mujer, hombre o prefieres no decir, y toca Continuar. Es anónimo.','narr');
  if(n===2)runScene($('st1'),'ofi',["andres","pat"],S1,{},()=>go(3));
  if(n===3)initDecision();
  if(n===4)runScene($('st2'),'joya',["andres","pat"],S2,{},()=>go(5));
@@ -503,7 +509,7 @@ function go(n){document.querySelectorAll('.scr').forEach((s,i)=>s.classList.togg
  if(n===7)initFin();}
 document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){go(+g.dataset.go);return;}const o=e.target.closest('[data-op]');if(o&&!o.classList.contains('x')&&!o.classList.contains('g')){choose(o.dataset.op);return;}
  const v=e.target.closest('[data-vf]');if(v&&!v.disabled){ansVF(v.dataset.vf);return;}if(e.target.closest('#adv')){advance();return;}
- if(e.target.closest('#cont')){if(!EDAD){$('ageMsg').innerHTML='<p class="note" style="color:#b45309">👆 Elige tu edad para continuar</p>';sfx.no();return;}go(2);return;}
+ if(e.target.closest('#cont')){if(NOMS.length&&!NOMBRE){$('ageMsg').innerHTML='<p class="note" style="color:#b45309">👆 Elige tu nombre para continuar</p>';sfx.no();return;}if(!EDAD){$('ageMsg').innerHTML='<p class="note" style="color:#b45309">👆 Elige tu edad para continuar</p>';sfx.no();return;}go(2);return;}
  const r=e.target.closest('[data-re]');if(r&&!r.disabled&&!SENT){send(r.dataset.re);}});
 go(0);
 }
