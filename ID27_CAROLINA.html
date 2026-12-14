@@ -194,7 +194,7 @@ p{font-size:17px;line-height:1.45}
  <button class="btn b3" data-go="0">↺ Jugar de nuevo</button>
  <p style="text-align:center;font-size:23px;font-weight:800;color:var(--oroD);margin-top:16px;line-height:1.15">En comunidad promovemos<br/>entornos seguros</p>
 </section>
-<p class="foot">Fundación Mundo Mujer · www.fmm.org.co · Personajes ilustrativos · Juego 27 · v1.0</p>
+<p class="foot">Fundación Mundo Mujer · www.fmm.org.co · Personajes ilustrativos · Juego 27 · v2.2</p>
 </div>
 <canvas id="cf"></canvas>
 <script>
@@ -447,17 +447,29 @@ function formsURL(reac){if(!CONFIG.FORMS_LINK)return '';const parts=CONFIG.FORMS
  const out=[];if(idp)out.push('id='+idp[1]);rq.forEach((q,i)=>{if(i<vals.length&&vals[i])out.push(q[0]+'='+encodeURIComponent(enc(q[1],vals[i])));});
  return base+'?'+out.join('&');}
 let FLOWSENT=false;
-const QK='peas_cola_v1';const qGet=()=>{try{return JSON.parse(localStorage.getItem(QK)||'[]');}catch(e){return [];}};const qSet=a=>{try{localStorage.setItem(QK,JSON.stringify(a.slice(-200)));}catch(e){}};
-function qFlush(){if(!CONFIG.FLOW_URL||!navigator.onLine)return;const a=qGet();if(!a.length)return;qSet([]);a.forEach(x=>{fetch(CONFIG.FLOW_URL,{method:'POST',mode:'no-cors',body:new URLSearchParams(x)}).catch(()=>{const b=qGet();b.push(x);qSet(b);});});}
-addEventListener('online',()=>{qFlush();netBar();});addEventListener('offline',netBar);addEventListener('load',()=>{setTimeout(qFlush,1500);netBar();});
-function netBar(){let b=document.getElementById('netbar');if(!b){b=document.createElement('div');b.id='netbar';b.setAttribute('role','status');b.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:999;background:#1a2340;color:#fff;font:600 13px Arial;padding:8px 14px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.25);max-width:92vw;text-align:center;display:none';document.body.appendChild(b);}const off=!navigator.onLine;b.textContent=off?'📴 Sin conexión: puedes jugar. Tus respuestas se enviarán cuando vuelva la señal.':'';b.style.display=off?'block':'none';}
+const QK='peas_cola_v1';const qGet=()=>{try{return JSON.parse(localStorage.getItem(QK)||'[]');}catch(e){return [];}};const qSet=a=>{try{localStorage.setItem(QK,JSON.stringify(a.slice(-2000)));}catch(e){}};
+/* v2.2: guardar primero y borrar solo cuando el envío llega; reintento automático */
+let QBUSY=false;const qid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+function qFlush(){if(!CONFIG.FLOW_URL||QBUSY)return;let a=qGet();if(!a.length){netBar();return;}if(a.some(x=>!x._q)){a=a.map(x=>x._q?x:Object.assign({_q:qid()},x));qSet(a);}QBUSY=true;
+ const one=x=>{const y=Object.assign({},x);delete y._q;return fetch(CONFIG.FLOW_URL,{method:'POST',mode:'no-cors',body:new URLSearchParams(y),keepalive:true}).then(()=>qSet(qGet().filter(z=>z._q!==x._q)));};
+ (async()=>{for(const x of a){try{await one(x);}catch(e){break;}}QBUSY=false;netBar();})();}
+setInterval(qFlush,45000);
+addEventListener('online',()=>{qFlush();netBar();});addEventListener('offline',netBar);setInterval(netBar,15000);addEventListener('load',()=>{setTimeout(qFlush,1500);netBar();});
+/* v2.2: señal discreta de conexión en la barra superior; el aviso grande solo aparece unos segundos */
+let NETT=null,NETW=null;
+function netToast(){const b=document.getElementById('netbar');if(!b)return;const off=!navigator.onLine,n=qGet().length;
+ b.textContent=off?'📴 Sin conexión: puedes jugar. Tus respuestas se enviarán cuando vuelva la señal.'+(n?' Guardadas: '+n+'.':''):(n?'📤 '+n+' respuesta'+(n>1?'s':'')+' por enviar. Se envían solas.':'🟢 Con conexión. Tus respuestas se envían al terminar.');
+ b.style.display='block';clearTimeout(NETT);NETT=setTimeout(()=>{b.style.display='none';},4000);}
+function netBar(){let b=document.getElementById('netbar');if(!b){b=document.createElement('div');b.id='netbar';b.setAttribute('role','status');b.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:999;background:#1a2340;color:#fff;font:600 13px Arial;padding:8px 14px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.25);max-width:92vw;text-align:center;display:none';document.body.appendChild(b);}
+ let d=document.getElementById('netdot');if(!d){d=document.createElement('button');d.id='netdot';d.type='button';d.style.cssText='border:0;background:transparent;color:#fff;display:inline-flex;align-items:center;gap:4px;padding:6px 4px;font:700 11px Arial;cursor:pointer;min-height:32px';d.onclick=netToast;const top=document.querySelector('.top .lg');if(top){top.style.flexShrink='0';top.after(d);}}
+ const off=!navigator.onLine,n=qGet().length;
+ d.innerHTML=`<span style="width:10px;height:10px;border-radius:50%;display:inline-block;background:${off?'#9ca3af':'#22c55e'};box-shadow:0 0 0 2px rgba(255,255,255,.35)"></span>${n?'<span>↑'+n+'</span>':''}`;
+ d.setAttribute('aria-label',(off?'Sin conexión':'Con conexión')+(n?'. '+n+(n>1?' respuestas guardadas':' respuesta guardada')+' por enviar':''));d.title=d.getAttribute('aria-label');
+ if(NETW!==null&&NETW!==off&&off)netToast();NETW=off;}
 function flowSend(reac){if(!CONFIG.FLOW_URL||FLOWSENT||!DEC)return;FLOWSENT=true;
  const d=new Date(),p2=n=>String(n).padStart(2,'0');
  const data=new URLSearchParams({juego:CONFIG.JUEGO,edad:EDAD||'',sexo:SEXO||'Prefiero no decir',decision:DEC,p1:VFR[0]||'',p2:VFR[1]||'',p3:VFR[2]||'',p4:VFR[3]||'',total:String(vok),reaccion:reac||'',tema:window.TEMA_SEL||'',fecha:d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate())});
- if(!navigator.onLine){const b=qGet();b.push(Object.fromEntries(data));qSet(b);return;}
- try{if(navigator.sendBeacon&&navigator.sendBeacon(CONFIG.FLOW_URL,data))return;}catch(e){}
- try{fetch(CONFIG.FLOW_URL,{method:'POST',mode:'no-cors',body:data,keepalive:true}).catch(()=>{const b=qGet();b.push(Object.fromEntries(data));qSet(b);});return;}catch(e){}
- try{fetch(CONFIG.FLOW_URL,{method:'POST',mode:'no-cors',body:data,keepalive:true});}catch(e){}}
+ const rec=Object.assign({_q:qid()},Object.fromEntries(data));const b=qGet();b.push(rec);qSet(b);netBar();qFlush();}
 function onLeave(){if(document.getElementById('s7').classList.contains('on'))flowSend('');}
 addEventListener('pagehide',onLeave);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')onLeave();});
 function send(reac){if(CONFIG.FLOW_URL){flowSend(reac);document.querySelectorAll('[data-re]').forEach(b=>b.disabled=true);sfx.ok();$('sentMsg').innerHTML='<div class="sent">¡Gracias por contarnos! 💛</div>';SENT=true;return;}const u=formsURL(reac);document.querySelectorAll('[data-re]').forEach(b=>b.disabled=true);sfx.ok();
@@ -481,7 +493,7 @@ function chips(el,list,set){el.innerHTML=list.map((t,i)=>`<button class="${i===l
  el.onclick=e=>{const b=e.target.closest('button');if(!b)return;el.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));set(b.dataset.v);sfx.pop();say(b.dataset.v,'narr');};}
 chips($('cEdad'),OPC.edad,v=>{EDAD=v;$('ageMsg').innerHTML='';});chips($('cSexo'),OPC.sexo,v=>SEXO=v);
 function go(n){document.querySelectorAll('.scr').forEach((s,i)=>s.classList.toggle('on',i===n));window.scrollTo({top:0,behavior:'smooth'});setProg(n);
- if(n===0){try{speechSynthesis.cancel();}catch(e){}onLeave();FLOWSENT=false;pts=0;vok=0;VFR=[];DEC='';$('pts').textContent='⭐ 0';$('cover').innerHTML=BG.portada+`<div class="who l" style="bottom:14px;left:28%">${avatar('camila','happy',150,true)}</div>`;}
+ if(n===0){try{speechSynthesis.cancel();}catch(e){}onLeave();FLOWSENT=false;pts=0;vok=0;VFR=[];DEC='';EDAD='';SEXO='';document.querySelectorAll('#cEdad button,#cSexo button').forEach(x=>x.classList.remove('on'));$('pts').textContent='⭐ 0';$('cover').innerHTML=BG.portada+`<div class="who l" style="bottom:14px;left:28%">${avatar('camila','happy',150,true)}</div>`;}
  if(n===1)say('Antes de empezar. ¿Cuántos años tienes? Toca tu edad. Luego cuéntanos si eres mujer, hombre o prefieres no decir, y toca Continuar. Es anónimo.','narr');
  if(n===2)runScene($('st1'),'casa',["camila","pInd"],S1,{},()=>go(3));
  if(n===3)initDecision();
