@@ -149,7 +149,10 @@ p{font-size:17px;line-height:1.45}
 <!-- 1 · Quién juega (opcional) -->
 <section class="scr" id="s1">
  <h2>Antes de empezar 👋</h2>
- <div class="qbox" id="qNom" style="display:none"><b class="t">¿Cuál es tu nombre?</b><select id="sNom" aria-label="Elige tu nombre" style="width:100%;min-height:50px;font:700 17px Arial;border:2px solid #C9D6EE;border-radius:14px;padding:8px 10px;background:#fff;color:#1a2340"></select><p class="note" style="margin:8px 0 0">Tu nombre se usa solo para registrar tu participación en esta capacitación.</p></div>
+ <div class="qbox" id="qNom" style="display:none"><b class="t">¿Cuál es tu nombre?</b><style>#nomIn{width:100%;box-sizing:border-box;min-height:52px;font:700 18px Arial;border:2px solid #C9D6EE;border-radius:14px;padding:10px 14px;background:#fff;color:#1a2340}#nomIn:focus{outline:none;border-color:#1E3D8E}
+#nomSug{display:grid;gap:6px;margin-top:8px}#nomSug button{text-align:left;min-height:46px;border:1.5px solid #D6E0F2;background:#F7FAFF;border-radius:12px;padding:10px 14px;font:700 16px Arial;color:#1a2340;cursor:pointer}#nomSug button mark{background:#FFE680;color:inherit;border-radius:4px;padding:0 1px}#nomSug .nx{background:#fff;border-style:dashed;color:#5b6785;font-weight:600}#nomSug .nh{font-size:13px;color:#5b6785;margin:2px 2px 0}
+#nomSel{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#E5FBEA;border-radius:14px;padding:10px 14px;font:700 17px Arial;color:#15803d}#nomSel[hidden]{display:none}#nomSel button{margin-left:auto;border:1.5px solid #15803d;background:#fff;color:#15803d;border-radius:999px;padding:6px 12px;font:700 13px Arial;cursor:pointer;min-height:36px}</style>
+<input id="nomIn" type="text" inputmode="text" autocomplete="off" autocapitalize="words" placeholder="Escribe las primeras letras de tu nombre" aria-label="Escribe tu nombre"/><div id="nomSug" role="listbox" aria-label="Nombres que coinciden"></div><div id="nomSel" hidden></div><p class="note" style="margin:8px 0 0">Tu nombre se usa solo para registrar tu participación en esta capacitación.</p></div>
  <div class="qbox"><b class="t">¿Cuántos años tienes?</b><div class="chips" id="cEdad"></div></div>
  <div class="qbox"><b class="t">Eres…</b><div class="chips" id="cSexo"></div></div>
  <button class="btn b1" id="cont">Continuar ▶</button><div id="ageMsg"></div>
@@ -195,7 +198,7 @@ p{font-size:17px;line-height:1.45}
  <button class="btn b3" data-go="0">↺ Jugar de nuevo</button>
  <p style="text-align:center;font-size:23px;font-weight:800;color:var(--oroD);margin-top:16px;line-height:1.15">En comunidad promovemos<br/>entornos seguros</p>
 </section>
-<p class="foot">Fundación Mundo Mujer · www.fmm.org.co · Personajes ilustrativos · Juego 30 · v2.3</p>
+<p class="foot">Fundación Mundo Mujer · www.fmm.org.co · Personajes ilustrativos · Juego 30 · v2.4</p>
 </div>
 <canvas id="cf"></canvas>
 <script>
@@ -495,12 +498,19 @@ function chips(el,list,set){el.innerHTML=list.map((t,i)=>`<button class="${i===l
 chips($('cEdad'),OPC.edad,v=>{EDAD=v;$('ageMsg').innerHTML='';});chips($('cSexo'),OPC.sexo,v=>SEXO=v);
 /* v2.3: nombre de quien responde (solo si el juego trae lista de nombres; si no, es anónimo) */
 const NOMS=["1. Diego Alexander Araujo Meneses (Nodo 1. Cauca - Sur Occidente)","2. Santiago Ruiz García (Nodo 2. Valle del Cauca y Pacífico)","3. Oscar Sebastián Unigarro Mera (Nodo 3. Nariño - Putumayo)","4. Diego Fernando López García (Nodo 4. Antioquia - Eje Cafetero)","5. Harold Eduardo Gallego Ardila (Nodo 5. Santanderes)","6. Jorge Augusto Bobadilla Matías (Nodo 6. Centro)","7. Mercedes Elena Alvarez Anillo (Nodo 7. Caribe).","8. Carlos Julián Gonzalez Reyes (Líder de Mentores)","9. Carlos Julian Gonzalez Reyes","10. Liliana Puyo Pechene"];let NOMBRE='';
+const nrmN=x=>String(x||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+function nomPick(n){NOMBRE=n;$('nomIn').style.display='none';$('nomSug').innerHTML='';const s=$('nomSel');s.hidden=false;s.innerHTML=`✅ <span>${esc(n==='No está en la lista'?'Mi nombre no está en la lista':n)}</span><button type="button" id="nomChg">Cambiar</button>`;$('ageMsg').innerHTML='';try{sfx.pop();}catch(e){}}
+function nomReset(){NOMBRE='';if(!$('nomIn'))return;$('nomIn').value='';$('nomIn').style.display='';$('nomSug').innerHTML='';$('nomSel').hidden=true;$('nomSel').innerHTML='';}
+function nomFind(){const q=nrmN($('nomIn').value),box=$('nomSug');if(!q){box.innerHTML='';return;}
+ const hit=NOMS.map(n=>{const k=nrmN(n),ws=k.split(/\s+/);const sc=ws.some(w=>w.startsWith(q))?2:k.includes(q)?1:0;return [n,sc,k.indexOf(q)];}).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],'es')).slice(0,6);
+ const mk=(n,i)=>{const k=nrmN(n);if(i<0)return esc(n);return esc(n.slice(0,i))+'<mark>'+esc(n.slice(i,i+q.length))+'</mark>'+esc(n.slice(i+q.length));};
+ box.innerHTML=(hit.length?hit.map(([n,,i])=>`<button type="button" role="option" data-nom="${esc(n)}">${mk(n,i)}</button>`).join(''):'<p class="nh">No encontramos ese nombre. Revisa cómo lo escribiste.</p>')+(q.length>=2?'<button type="button" class="nx" data-nom="No está en la lista">Mi nombre no está en la lista</button>':'');}
 if(NOMS.length){$('qNom').style.display='block';$('anonNote').style.display='none';
- $('sNom').innerHTML='<option value="">Elige tu nombre…</option>'+NOMS.slice().sort((a,b)=>a.localeCompare(b,'es')).map(n=>`<option>${esc(n)}</option>`).join('')+'<option value="No está en la lista">Mi nombre no está en la lista</option>';
- $('sNom').onchange=()=>{NOMBRE=$('sNom').value;$('ageMsg').innerHTML='';};}
+ $('nomIn').addEventListener('input',nomFind);
+ $('qNom').addEventListener('click',e=>{const b=e.target.closest('[data-nom]');if(b){nomPick(b.dataset.nom);return;}if(e.target.closest('#nomChg')){nomReset();$('nomIn').focus();}});}
 function go(n){document.querySelectorAll('.scr').forEach((s,i)=>s.classList.toggle('on',i===n));window.scrollTo({top:0,behavior:'smooth'});setProg(n);
- if(n===0){try{speechSynthesis.cancel();}catch(e){}onLeave();FLOWSENT=false;pts=0;vok=0;VFR=[];DEC='';EDAD='';SEXO='';NOMBRE='';if($('sNom'))$('sNom').value='';document.querySelectorAll('#cEdad button,#cSexo button').forEach(x=>x.classList.remove('on'));$('pts').textContent='⭐ 0';$('cover').innerHTML=BG.portada+`<div class="who l" style="bottom:14px;left:28%">${avatar('andres','happy',150,true)}</div>`;}
- if(n===1)say((NOMS.length?'Antes de empezar, elige tu nombre en la lista. Luego, ':'Antes de empezar. ')+'¿Cuántos años tienes? Toca tu edad. Luego cuéntanos si eres mujer, hombre o prefieres no decir, y toca Continuar. Es anónimo.','narr');
+ if(n===0){try{speechSynthesis.cancel();}catch(e){}onLeave();FLOWSENT=false;pts=0;vok=0;VFR=[];DEC='';EDAD='';SEXO='';nomReset();document.querySelectorAll('#cEdad button,#cSexo button').forEach(x=>x.classList.remove('on'));$('pts').textContent='⭐ 0';$('cover').innerHTML=BG.portada+`<div class="who l" style="bottom:14px;left:28%">${avatar('andres','happy',150,true)}</div>`;}
+ if(n===1)say((NOMS.length?'Antes de empezar, escribe las primeras letras de tu nombre y tócalo cuando aparezca. Luego, ':'Antes de empezar. ')+'¿Cuántos años tienes? Toca tu edad. Luego cuéntanos si eres mujer, hombre o prefieres no decir, y toca Continuar. Es anónimo.','narr');
  if(n===2)runScene($('st1'),'conf',["andres","pMest"],S1,{},()=>go(3));
  if(n===3)initDecision();
  if(n===4)runScene($('st2'),'conf',["andres","pMest"],S2,{},()=>go(5));
@@ -509,7 +519,7 @@ function go(n){document.querySelectorAll('.scr').forEach((s,i)=>s.classList.togg
  if(n===7)initFin();}
 document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){go(+g.dataset.go);return;}const o=e.target.closest('[data-op]');if(o&&!o.classList.contains('x')&&!o.classList.contains('g')){choose(o.dataset.op);return;}
  const v=e.target.closest('[data-vf]');if(v&&!v.disabled){ansVF(v.dataset.vf);return;}if(e.target.closest('#adv')){advance();return;}
- if(e.target.closest('#cont')){if(NOMS.length&&!NOMBRE){$('ageMsg').innerHTML='<p class="note" style="color:#b45309">👆 Elige tu nombre para continuar</p>';sfx.no();return;}if(!EDAD){$('ageMsg').innerHTML='<p class="note" style="color:#b45309">👆 Elige tu edad para continuar</p>';sfx.no();return;}go(2);return;}
+ if(e.target.closest('#cont')){if(NOMS.length&&!NOMBRE){$('ageMsg').innerHTML='<p class="note" style="color:#b45309">👆 Escribe tu nombre y tócalo en la lista para continuar</p>';sfx.no();return;}if(!EDAD){$('ageMsg').innerHTML='<p class="note" style="color:#b45309">👆 Elige tu edad para continuar</p>';sfx.no();return;}go(2);return;}
  const r=e.target.closest('[data-re]');if(r&&!r.disabled&&!SENT){send(r.dataset.re);}});
 go(0);
 }
