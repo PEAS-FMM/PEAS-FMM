@@ -220,7 +220,7 @@ p{font-size:17px;line-height:1.45}
  <button class="btn b3" data-go="0">↺ Jugar de nuevo</button>
  <p style="text-align:center;font-size:23px;font-weight:800;color:var(--oroD);margin-top:16px;line-height:1.15">En comunidad promovemos<br/>entornos seguros</p>
 </section>
-<p class="foot">Fundación Mundo Mujer · www.fmm.org.co · Personajes ilustrativos · Juego 25 · v5.4</p>
+<p class="foot">Fundación Mundo Mujer · www.fmm.org.co · Personajes ilustrativos · Juego 25 · v5.5</p>
 </div>
 <canvas id="cf"></canvas>
 <script>
@@ -349,7 +349,7 @@ function choose(k){const o=OP.find(x=>x.k===k),b=document.querySelector(`[data-o
  say(n+' se siente '+o.fs.replace(/^\S+ /,'').toLowerCase()+'. '+o.x+' … '+o.d+(ok?'':' No es la mejor opción. Prueba con otra.'),'narr');
  setTimeout(()=>{const e=document.querySelector('.eco');if(e)e.scrollIntoView({behavior:'smooth',block:'nearest'});},120);}
 /* camino */
-const ST=[["🎁","Mentoría sin condiciones","Los contactos y las asesorías son parte de la mentoría, no un favor. Está prohibido cambiarlos por citas o favores sexuales.","#EF4444"],["🙏","Si te equivocas, discúlpate","Si un comentario tuyo incomodó a alguien, reconócelo y pide disculpas. No digas que la persona exagera.","#1E3D8E"],["📣","Repórtalo","Si ves o sospechas algo, escribe al WhatsApp 313 474 9261, llama al (602) 835 38 38 ext. 408 o escribe a lineaetica@fmm.org.co. No necesitas pruebas.","#8B5CF6"]];
+const ST=[["🎁","Mentoría sin condiciones","Los contactos y las asesorías son parte de la mentoría, no un favor. Está prohibido cambiarlos por citas, una relación amorosa o favores sexuales.","#EF4444"],["🙏","Si te equivocas, discúlpate","Si un comentario tuyo incomodó a alguien, reconócelo y pide disculpas. No digas que la persona exagera.","#1E3D8E"],["📣","Repórtalo","Si ves o sospechas algo, escribe al WhatsApp 313 474 9261, llama al (602) 835 38 38 ext. 408 o escribe a lineaetica@fmm.org.co. No necesitas pruebas.","#8B5CF6"]];
 const RP=[[16,72],[50,48],[84,24]];let pos=-1;
 function initRoad(){pos=-1;$('stc').innerHTML='';$('adv').innerHTML='👣 Avanzar';say("Acompañar sin pedir nada a cambio. Toca el botón Avanzar y acompaña a Ricardo.",'narr');
  const P=RP.map(p=>[p[0]*4,p[1]*3]);
@@ -358,7 +358,7 @@ function advance(){if(pos>=ST.length-1){go(6);return;}pos++;const t=$('tok');sfx
  setTimeout(()=>{$('rs'+pos).setAttribute('opacity','1');addPts(10);sfx.ok();const s=ST[pos];say((pos+1)+'. '+s[1]+'. '+s[2],'narr');$('stc').innerHTML=`<div class="stc"><span class="e">${s[0]}</span><div><b>${pos+1}. ${s[1]} · +10 ⭐</b><p>${s[2]}</p></div></div>`;
   if(pos===ST.length-1){$('adv').innerHTML='⚡ ¡Al reto final!';confetti();}},700);}
 /* verdadero o falso */
-const VF=[["Un mentor puede pedir una cita a cambio de un contacto.",false,"Es falso: el contacto es parte de la mentoría y no se pide nada personal a cambio."],["Un chiste puede hacer sentir incómoda a una persona.",true,"Es verdadero: por eso hay que cuidar lo que se dice."],["Si el mentor se equivoca, debe pedir disculpas.",true,"Es verdadero: debe reconocer su error sin culpar a la empresaria."],["Pedir favores sexuales a cambio de contactos o asesorías puede terminar el contrato.",true,"Es verdadero: es una falta grave según la Política PEAS."]];
+const VF=[["Un mentor puede pedir una cita a cambio de un contacto.",false,"Es falso: el contacto es parte de la mentoría y no se pide nada personal a cambio."],["Un chiste puede hacer sentir incómoda a una persona.",true,"Es verdadero: por eso hay que cuidar lo que se dice."],["Si el mentor se equivoca, debe pedir disculpas.",true,"Es verdadero: debe reconocer su error sin culpar a la empresaria."],["Pedir una cita o favores sexuales a cambio de contactos puede terminar el contrato.",true,"Es verdadero: es una falta grave según la Política PEAS."]];
 let vi=0;
 function showVF(){if(vi>=VF.length){go(7);return;}const q=VF[vi];say('Pregunta '+(vi+1)+'. '+q[0]+' ¿Verdadero o falso?','narr');$('vf').innerHTML=`<div class="vf"><div class="n">Pregunta ${vi+1} de ${VF.length}</div><div class="q">${esc(q[0])}</div></div><div class="vfb"><button class="v" data-vf="1">✔ Verdadero</button><button class="f" data-vf="0">✘ Falso</button></div><div id="vfr"></div>`;}
 function ansVF(v){const q=VF[vi],ok=(v==='1')===q[1];VFR[vi]=ok?OPC.vf[0]:OPC.vf[1];document.querySelectorAll('[data-vf]').forEach(b=>b.disabled=true);if(ok){vok++;addPts(25);sfx.ok();}else sfx.no();

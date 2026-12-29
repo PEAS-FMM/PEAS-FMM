@@ -2,7 +2,7 @@
 <title>¿Qué pasa si…? · Juego 31 · Fundación Mundo Mujer</title>
 <meta name="robots" content="noindex,nofollow"/>
 <meta property="og:title" content="¿Qué pasa si…? Juega en 3 minutos"/>
-<meta property="og:description" content="Una empresaria quiere contar algo difícil y pide guardar el secreto. ¿Qué debe responder la mentora? Fundación Mundo Mujer."/>
+<meta property="og:description" content="Una empresaria quiere contar algo difícil y pide guardar el secreto. ¿Qué debe hacer primero la mentora? Fundación Mundo Mujer."/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet"/>
 <style>
 
@@ -162,7 +162,7 @@ p{font-size:17px;line-height:1.45}
 <section class="scr on" id="s0">
  <div class="stage" style="cursor:default;height:330px" id="cover"></div>
  <h1 style="margin-top:14px">¿Qué pasa si…?</h1>
- <p class="big" style="margin-top:6px">Una empresaria quiere contar algo difícil y pide guardar el secreto. ¿Qué debe responder la mentora?</p>
+ <p class="big" style="margin-top:6px">Una empresaria quiere contar algo difícil y pide guardar el secreto. ¿Qué debe hacer primero la mentora?</p>
  <button class="btn b1" data-go="1">▶ ¡Jugar!</button>
  <p class="hint">⏱️ Menos de 3 minutos · Solo tienes que tocar</p>
  <p class="note">🔊 Este juego se escucha en voz alta. Sube el volumen de tu celular.<br/>Toca 🔁 para escuchar otra vez.</p>
@@ -188,7 +188,7 @@ p{font-size:17px;line-height:1.45}
 <section class="scr" id="s3"><h2>🤔 ¿Qué debe hacer Carolina?</h2><p class="sit"><b>La situación:</b> Rosa quiere contar que una persona la hace sentir incómoda. Le pide a Carolina que guarde el secreto.</p><div class="cards" id="cards"></div><div id="out"></div></section>
 
 <!-- 4 · Escena 2 -->
-<section class="scr" id="s4"><h2>Carolina le responde a Rosa…</h2><div class="stage" id="st2"></div><p class="hint"><span>👆</span> Toca la escena para avanzar</p></section>
+<section class="scr" id="s4"><h2>Carolina la escucha…</h2><div class="stage" id="st2"></div><p class="hint"><span>👆</span> Toca la escena para avanzar</p></section>
 
 <!-- 5 · Camino -->
 <section class="scr" id="s5"><h2>👣 Si alguien te cuenta algo</h2><p style="margin-bottom:10px">Toca <b>Avanzar</b> y acompaña a Carolina.</p><div class="road" id="road"></div><div id="stc"></div><button class="btn b1" id="adv">👣 Avanzar</button></section>
@@ -202,7 +202,7 @@ p{font-size:17px;line-height:1.45}
  <h1 style="margin-top:12px;text-align:center">¡Lo lograste!</h1>
  <div class="stars" id="stars"></div>
  <p style="text-align:center" id="sum"></p>
- <div class="badge"><span class="m">👂</span><div><b>Escucha y apoyo</b><small>Sabes qué hacer cuando una persona te cuenta algo difícil.</small></div></div>
+ <div class="badge"><span class="m">👂</span><div><b>Escucha sin juzgar</b><small>Sabes qué hacer, paso a paso, cuando alguien te cuenta algo difícil.</small></div></div>
  <div id="regBox">
   <h2 style="margin-top:18px">¿Qué te pareció?</h2>
   <p>Toca una opción. Se abre un formulario con tus respuestas ya marcadas: <b>solo toca «Enviar»</b>.</p>
@@ -220,7 +220,7 @@ p{font-size:17px;line-height:1.45}
  <button class="btn b3" data-go="0">↺ Jugar de nuevo</button>
  <p style="text-align:center;font-size:23px;font-weight:800;color:var(--oroD);margin-top:16px;line-height:1.15">En comunidad promovemos<br/>entornos seguros</p>
 </section>
-<p class="foot">Fundación Mundo Mujer · www.fmm.org.co · Personajes ilustrativos · Juego 31 · v5.4</p>
+<p class="foot">Fundación Mundo Mujer · www.fmm.org.co · Personajes ilustrativos · Juego 31 · v5.7</p>
 </div>
 <canvas id="cf"></canvas>
 <script>
@@ -334,10 +334,10 @@ function runScene(el,bg,cast,lines,base,end){let i=0;el.innerHTML=stageHTML(bg,c
    if(L.loud){el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake');sfx.boom();}}
   if(L.emo)setTimeout(()=>{const w=el.querySelector('#w_'+L.emo[0]);if(!w)return;const r=w.getBoundingClientRect(),s=el.getBoundingClientRect();el.insertAdjacentHTML('beforeend',`<span class="emo" style="left:${r.left-s.left+r.width/2-18}px;top:${Math.max(4,r.top-s.top-38)}px">${L.emo[1]}</span>`);},250);};
  el.onclick=step;step();}
-const S1=[{"w":"narr","t":"La mentoría terminó, pero Rosa se queda en el taller. Se ve preocupada.","m":{"pCamp":"down","camila":"neutral"},"p":{},"emo":["pCamp","😟"]},{"w":"pCamp","t":"Profe, quiero contarle algo. ¿Me promete que no le dice a nadie?","m":{"camila":"neutral"},"p":{"pCamp":"chest"},"tm":"talkw"},{"w":"pCamp","t":"Una persona que viene a las actividades me hace sentir incómoda.","m":{"camila":"worried"},"p":{"pCamp":"chest"},"tm":"talkw"},{"w":"camila","t":"Quiero apoyarla. Pero debo reportarlo, así que no puedo prometerle eso.","m":{"pCamp":"down"},"p":{"camila":"think"},"tm":"worried","th":1},{"w":"narr","t":"Rosa espera la respuesta de Carolina.","m":{"pCamp":"worried","camila":"worried"},"p":{}}];
-const S2=[{"w":"camila","t":"Rosa, gracias por confiar en mí. Le creo.","m":{"pCamp":"worried"},"p":{"camila":"chest"},"tm":"talkw"},{"w":"camila","t":"No puedo guardar el secreto, porque debo reportarlo. Pero la información es confidencial.","m":{"pCamp":"worried"},"p":{"camila":"oR"},"tm":"talkw"},{"w":"pCamp","t":"¿Tengo que contarle todo lo que pasó?","m":{"camila":"neutral"},"p":{"pCamp":"chest"},"tm":"talkw"},{"w":"camila","t":"No. Cuénteme solo lo que quiera. ¿Se siente segura en este momento?","m":{"pCamp":"neutral"},"p":{"camila":"chest"},"tm":"talkw"},{"w":"pCamp","t":"Sí, profe. Aquí me siento tranquila.","m":{"camila":"neutral"},"p":{"pCamp":"chest"},"tm":"talk"},{"w":"camila","t":"Hoy mismo voy a reportarlo a la Línea Ética. Allí también la pueden orientar.","m":{"pCamp":"neutral"},"p":{"camila":"oR"},"tm":"talk"}];
+const S1=[{"w":"narr","t":"La mentoría terminó, pero Rosa se queda en el taller. Se ve preocupada.","m":{"pCamp":"down","camila":"neutral"},"p":{},"emo":["pCamp","😟"]},{"w":"pCamp","t":"Profe, quiero contarle algo. ¿Me promete que no le dice a nadie?","m":{"camila":"neutral"},"p":{"pCamp":"chest"},"tm":"talkw"},{"w":"pCamp","t":"Una persona que viene a las actividades me hace sentir incómoda.","m":{"camila":"worried"},"p":{"pCamp":"chest"},"tm":"talkw"},{"w":"camila","t":"Quiero apoyarla. ¿Qué hago primero?","m":{"pCamp":"down"},"p":{"camila":"think"},"tm":"worried","th":1},{"w":"narr","t":"Rosa espera la respuesta de Carolina.","m":{"pCamp":"worried","camila":"worried"},"p":{}}];
+const S2=[{"w":"camila","t":"Rosa, aquí podemos hablar con calma. Cuénteme solo lo que quiera.","m":{"pCamp":"worried"},"p":{"camila":"chest"},"tm":"talkw"},{"w":"narr","t":"Carolina escucha sin interrumpir, sin juzgar y sin hacer preguntas sobre lo que pasó.","m":{"camila":"neutral","pCamp":"worried"},"p":{"pCamp":"chest"}},{"w":"camila","t":"Gracias por confiar en mí. Le creo, y lo que pasó no es su culpa.","m":{"pCamp":"neutral"},"p":{"camila":"chest"},"tm":"talkw"},{"w":"camila","t":"No tiene que contarme más si no quiere. Lo que yo puedo hacer es escucharla y reportarlo.","m":{"pCamp":"neutral"},"p":{"camila":"oR"},"tm":"talkw"},{"w":"pCamp","t":"Gracias, profe. Pero me da miedo que otras personas se enteren.","m":{"camila":"neutral"},"p":{"pCamp":"chest"},"tm":"talkw"},{"w":"camila","t":"La información es confidencial. Voy a reportar hoy a la Línea Ética, y allí la pueden orientar.","m":{"pCamp":"neutral"},"p":{"camila":"oR"},"tm":"talk"},{"w":"pCamp","t":"Gracias por escucharme, profe.","m":{"camila":"neutral"},"p":{"pCamp":"chest"},"tm":"talk"}];
 /* decisión */
-const OP0=[{"k":"A","t":"Prometerle que no le va a contar a nadie","x":"Me prometió guardar el secreto y no cumplió. Ya no confío en ella.","d":"Carolina debe reportarlo. Por eso no puede prometer que guardará el secreto.","fm":"down","fs":"😔 Decepcionada","ok":0},{"k":"B","t":"Pedirle que le cuente todo lo que pasó","x":"Me hizo muchas preguntas y me sentí peor.","d":"Rosa cuenta solo lo que quiera. Carolina no debe investigar ni pedir detalles.","fm":"down","fs":"😟 Presionada","ok":0},{"k":"C","t":"Decirle que le cree y que debe reportarlo","x":"Me creyó y me dijo la verdad. Me sentí apoyada.","d":"Carolina escuchó a Rosa, le creyó y no le prometió algo que no podía cumplir.","fm":"neutral","fs":"🙂 Apoyada","ok":1}];
+const OP0=[{"k":"A","t":"Prometerle que no le va a contar a nadie","x":"Me prometió guardar el secreto y no cumplió. Ya no confío en ella.","d":"Carolina debe reportarlo. Por eso no puede prometer que guardará el secreto.","fm":"down","fs":"😔 Decepcionada","ok":0},{"k":"B","t":"Preguntarle quién fue y por qué no habló antes","x":"Me hizo muchas preguntas. Sentí que me estaba culpando.","d":"Carolina no debe indagar ni juzgar. Rosa cuenta solo lo que quiera.","fm":"down","fs":"😔 Juzgada","ok":0},{"k":"C","t":"Escucharla con calma, sin juzgar ni pedir detalles","x":"Me escuchó sin interrumpirme. Sentí que me creía.","d":"Lo primero es escuchar. Después, Carolina le dice que le cree y le explica que lo va a reportar. No promete nada que no pueda cumplir.","fm":"neutral","fs":"🙂 Escuchada","ok":1}];
 let OP=OP0;const SIENTE='pCamp';
 let tries=0;
 function initDecision(){tries=0;DEC='';OP=OP0.map(o=>[Math.random(),o]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);$('out').innerHTML='';$('cards').innerHTML=OP.map((o,i)=>`<button class="card" data-op="${o.k}"><span class="ic num">${i+1}</span><span>${esc(o.t)}</span></button>`).join('');
@@ -349,7 +349,7 @@ function choose(k){const o=OP.find(x=>x.k===k),b=document.querySelector(`[data-o
  say(n+' se siente '+o.fs.replace(/^\S+ /,'').toLowerCase()+'. '+o.x+' … '+o.d+(ok?'':' No es la mejor opción. Prueba con otra.'),'narr');
  setTimeout(()=>{const e=document.querySelector('.eco');if(e)e.scrollIntoView({behavior:'smooth',block:'nearest'});},120);}
 /* camino */
-const ST=[["👂","Escucha y cree","Escucha en privado y con calma. No pidas detalles y no busques a la persona señalada.","#EF4444"],["💬","Di la verdad","Explica que debes reportarlo y que la información es confidencial. No prometas guardar el secreto.","#1E3D8E"],["📣","Repórtalo","Si ves o sospechas algo, escribe al WhatsApp 313 474 9261, llama al (602) 835 38 38 ext. 408 o escribe a lineaetica@fmm.org.co. No necesitas pruebas.","#8B5CF6"]];
+const ST=[["👂","Escucha sin juzgar","En privado y con calma. No interrumpas y no preguntes detalles, quién fue ni por qué no habló antes.","#EF4444"],["💛","Cree, sin poner en duda","Di: “Le creo. No es su culpa”. Nunca preguntes “¿está segura de lo que dice?”. No prometas lo que no depende de ti.","#1E3D8E"],["📣","Explica y reporta","No prometas guardar el secreto. Explica que es confidencial y reporta de inmediato: WhatsApp 313 474 9261, (602) 835 38 38 ext. 408 o lineaetica@fmm.org.co.","#8B5CF6"]];
 const RP=[[16,72],[50,48],[84,24]];let pos=-1;
 function initRoad(){pos=-1;$('stc').innerHTML='';$('adv').innerHTML='👣 Avanzar';say("Si alguien te cuenta algo. Toca el botón Avanzar y acompaña a Carolina.",'narr');
  const P=RP.map(p=>[p[0]*4,p[1]*3]);
@@ -358,7 +358,7 @@ function advance(){if(pos>=ST.length-1){go(6);return;}pos++;const t=$('tok');sfx
  setTimeout(()=>{$('rs'+pos).setAttribute('opacity','1');addPts(10);sfx.ok();const s=ST[pos];say((pos+1)+'. '+s[1]+'. '+s[2],'narr');$('stc').innerHTML=`<div class="stc"><span class="e">${s[0]}</span><div><b>${pos+1}. ${s[1]} · +10 ⭐</b><p>${s[2]}</p></div></div>`;
   if(pos===ST.length-1){$('adv').innerHTML='⚡ ¡Al reto final!';confetti();}},700);}
 /* verdadero o falso */
-const VF=[["La mentora debe escuchar con calma y creerle a Rosa.",true,"Es verdadero: es lo primero que necesita una persona que cuenta algo difícil."],["La mentora debe pedirle a Rosa todos los detalles.",false,"Es falso: Rosa cuenta solo lo que quiera."],["La mentora puede prometer que guardará el secreto.",false,"Es falso: debe reportarlo a la Línea Ética."],["La información de un reporte es confidencial.",true,"Es verdadero: solo la conocen las personas que atienden el caso."]];
+const VF=[["Lo primero es escuchar con calma, sin interrumpir.",true,"Es verdadero: la persona necesita sentirse escuchada y sin presión."],["Hay que preguntar quién fue y pedir todos los detalles.",false,"Es falso: no se debe indagar. La persona cuenta solo lo que quiera."],["La mentora debe explicarle a Rosa que lo va a reportar.",true,"Es verdadero: no promete guardar el secreto, pero la información es confidencial."],["Está bien preguntarle: “¿Está segura de lo que dice?”.",false,"Es falso: pone en duda lo que cuenta. Es mejor decirle: “Le creo”."]];
 let vi=0;
 function showVF(){if(vi>=VF.length){go(7);return;}const q=VF[vi];say('Pregunta '+(vi+1)+'. '+q[0]+' ¿Verdadero o falso?','narr');$('vf').innerHTML=`<div class="vf"><div class="n">Pregunta ${vi+1} de ${VF.length}</div><div class="q">${esc(q[0])}</div></div><div class="vfb"><button class="v" data-vf="1">✔ Verdadero</button><button class="f" data-vf="0">✘ Falso</button></div><div id="vfr"></div>`;}
 function ansVF(v){const q=VF[vi],ok=(v==='1')===q[1];VFR[vi]=ok?OPC.vf[0]:OPC.vf[1];document.querySelectorAll('[data-vf]').forEach(b=>b.disabled=true);if(ok){vok++;addPts(25);sfx.ok();}else sfx.no();
@@ -411,9 +411,9 @@ function initFin(){const s7=document.getElementById('s7');{s7.classList.add('gat
  $('fin').innerHTML=bgOf('fique')+`<div class="who l" style="bottom:0">${nAvatar('camila','happy',190,'wave')}</div><div class="who r" style="bottom:0">${nAvatar('pCamp','happy',190,'oR')}</div>`;
  $('sentMsg').innerHTML='';SENT=false;if(CONFIG.FLOW_URL){const pp=document.querySelector('#regBox > p');if(pp)pp.textContent='Toca una opción para contarnos.';}document.querySelectorAll('[data-re]').forEach(b=>b.disabled=false);
  let link=CONFIG.LINK_JUEGO;if(!link&&/^https?:/.test(location.href)&&!/claude\.ai/.test(location.href))link=location.href.split('#')[0];
- const sh=$('share');if(link){sh.style.display='flex';sh.href='https://wa.me/?text='+encodeURIComponent('🎮 Te invito a jugar «¿Qué pasa si…?» de la Fundación Mundo Mujer. '+"Una empresaria quiere contar algo difícil y pide guardar el secreto. ¿Qué debe responder la mentora?"+' Dura menos de 3 minutos: '+link);}else sh.style.display='none';
+ const sh=$('share');if(link){sh.style.display='flex';sh.href='https://wa.me/?text='+encodeURIComponent('🎮 Te invito a jugar «¿Qué pasa si…?» de la Fundación Mundo Mujer. '+"Una empresaria quiere contar algo difícil y pide guardar el secreto. ¿Qué debe hacer primero la mentora?"+' Dura menos de 3 minutos: '+link);}else sh.style.display='none';
  sfx.win();confetti();
- setTimeout(()=>say('¡Lo lograste! Acertaste '+vok+' de '+VF.length+'. '+"Sabes qué hacer cuando una persona te cuenta algo difícil. Si ves algo que no está bien, repórtalo a la Línea Ética."+' Al final, toca Me gustó o No me gustó.','narr'),900);}
+ setTimeout(()=>say('¡Lo lograste! Acertaste '+vok+' de '+VF.length+'. '+"Sabes qué hacer, paso a paso, cuando alguien te cuenta algo difícil. Si ves algo que no está bien, repórtalo a la Línea Ética."+' Al final, toca Me gustó o No me gustó.','narr'),900);}
 /* opciones de edad y sexo */
 function chips(el,list,set){el.innerHTML=list.map((t,i)=>`<button class="${i===list.length-1&&list.length%2?'w':''}" data-v="${esc(t)}">${esc(t)}</button>`).join('');
  el.onclick=e=>{const b=e.target.closest('button');if(!b)return;el.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));set(b.dataset.v);sfx.pop();say(b.dataset.v,'narr');};}
