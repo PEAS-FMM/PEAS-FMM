@@ -220,7 +220,7 @@ p{font-size:17px;line-height:1.45}
  <button class="btn b3" data-go="0">↺ Jugar de nuevo</button>
  <p style="text-align:center;font-size:23px;font-weight:800;color:var(--oroD);margin-top:16px;line-height:1.15">En comunidad promovemos<br/>entornos seguros</p>
 </section>
-<p class="foot">Fundación Mundo Mujer · www.fmm.org.co · Personajes ilustrativos · Juego 26 · v5.6</p>
+<p class="foot">Fundación Mundo Mujer · www.fmm.org.co · Personajes ilustrativos · Juego 26 · v5.9</p>
 </div>
 <canvas id="cf"></canvas>
 <script>
@@ -358,7 +358,7 @@ function advance(){if(pos>=ST.length-1){go(6);return;}pos++;const t=$('tok');sfx
  setTimeout(()=>{$('rs'+pos).setAttribute('opacity','1');addPts(10);sfx.ok();const s=ST[pos];say((pos+1)+'. '+s[1]+'. '+s[2],'narr');$('stc').innerHTML=`<div class="stc"><span class="e">${s[0]}</span><div><b>${pos+1}. ${s[1]} · +10 ⭐</b><p>${s[2]}</p></div></div>`;
   if(pos===ST.length-1){$('adv').innerHTML='⚡ ¡Al reto final!';confetti();}},700);}
 /* verdadero o falso */
-const VF=[["La Política PEAS se aplica aunque los dos sean adultos.",true,"Es verdadero: la edad no elimina el poder que tiene el mentor."],["Si son novios, pero no hay relaciones sexuales, está permitido.",false,"Es falso: no se permite ninguna relación amorosa con participantes. Es la regla que decimos en Los 5 minutos PEAS."],["Si la empresaria invita a salir, el mentor debe poner el límite.",true,"Es verdadero: le corresponde a él, porque tiene más poder en la relación."],["Pedirle a la empresaria que lo espere también es una presión.",true,"Es verdadero: ella puede sentirse obligada mientras él sea su mentor."]];
+const VF=[["La Política PEAS se aplica aunque los dos sean adultos.",true,"Es verdadero: la edad no elimina el poder que tiene el mentor."],["Si son novios, pero no hay relaciones sexuales, está permitido.",false,"Es falso: no se permite ninguna relación amorosa con participantes. Así lo dice Los 5 minutos PEAS, el mensaje corto que se lee al empezar cada actividad."],["Si la empresaria invita a salir, el mentor debe poner el límite.",true,"Es verdadero: le corresponde a él, porque tiene más poder en la relación."],["Pedirle a la empresaria que lo espere también es una presión.",true,"Es verdadero: ella puede sentirse obligada mientras él sea su mentor."]];
 let vi=0;
 function showVF(){if(vi>=VF.length){go(7);return;}const q=VF[vi];say('Pregunta '+(vi+1)+'. '+q[0]+' ¿Verdadero o falso?','narr');$('vf').innerHTML=`<div class="vf"><div class="n">Pregunta ${vi+1} de ${VF.length}</div><div class="q">${esc(q[0])}</div></div><div class="vfb"><button class="v" data-vf="1">✔ Verdadero</button><button class="f" data-vf="0">✘ Falso</button></div><div id="vfr"></div>`;}
 function ansVF(v){const q=VF[vi],ok=(v==='1')===q[1];VFR[vi]=ok?OPC.vf[0]:OPC.vf[1];document.querySelectorAll('[data-vf]').forEach(b=>b.disabled=true);if(ok){vok++;addPts(25);sfx.ok();}else sfx.no();
